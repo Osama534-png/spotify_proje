@@ -52,3 +52,20 @@ A comprehensive music management and streaming platform built using **ASP.NET Co
 
 ## 📸 Screenshots
 
+<img width="1360" height="637" alt="Home" src="https://github.com/user-attachments/assets/791406a8-4795-406b-9fe8-9b067142b3e8" />
+
+<img width="1345" height="639" alt="Welcome" src="https://github.com/user-attachments/assets/252db22e-5c34-4d9b-9033-6ce5b5c8ac47" />
+
+<img width="1355" height="643" alt="Addsong" src="https://github.com/user-attachments/assets/d0349902-b913-42de-b9f8-55ad2ba7baa1" />
+
+<img width="1348" height="637" alt="saved_songs" src="https://github.com/user-attachments/assets/d19e3788-a8be-4f03-8287-ad27eaed35cb" />
+
+
+<img width="1109" height="643" alt="public_songs" src="https://github.com/user-attachments/assets/5e3e3230-32d8-48af-93a0-dacc297597e9" />
+
+
+
+
+
+
+
