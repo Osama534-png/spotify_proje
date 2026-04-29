@@ -1,0 +1,79 @@
+﻿@model spotify_proje.Models.ViewModels.AddSongViewModel
+
+<div class="container-fluid px-4 mt-4">
+    <h2 class="text-center text-custom mb-4">➕ Yeni Şarkı Ekle</h2>
+
+    <div class="card form-card mb-4 shadow-sm">
+        <div class="card-header bg-custom text-white">
+            🎶 Şarkı Bilgileri
+        </div>
+
+        <div class="card-body">
+            <form asp-action="AddSong" method="post" enctype="multipart/form-data">
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="Title" class="form-control" placeholder="Skyfall" />
+                            <label asp-for="Title">🎵 Şarkı Başlığı</label>
+                        </div>
+                        <span asp-validation-for="Title" class="text-danger small"></span>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="Artist" class="form-control" placeholder="Adele" />
+                            <label asp-for="Artist">🎤 Sanatçı</label>
+                        </div>
+                        <span asp-validation-for="Artist" class="text-danger small"></span>
+                    </div>
+                </div>
+
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <div class="form-floating">
+                            <input asp-for="Album" class="form-control" placeholder="James Bond OST" />
+                            <label asp-for="Album">💿 Albüm</label>
+                        </div>
+                    </div>
+
+                    
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="Mp3File" class="form-label fw-bold">📂 MP3 Dosyası</label>
+                    <input asp-for="Mp3File" type="file" class="form-control" />
+                    <span asp-validation-for="Mp3File" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <label asp-for="CoverImage" class="form-label fw-bold">🖼️ Kapak Görseli</label>
+                    <input asp-for="CoverImage" type="file" class="form-control" />
+                    <span asp-validation-for="CoverImage" class="text-danger small"></span>
+                </div>
+
+                <div class="mb-3">
+                    <div class="form-floating">
+                        <input asp-for="YoutubeLink" class="form-control" placeholder="https://youtube.com" />
+                        <label asp-for="YoutubeLink">🎥 YouTube Linki</label>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <label asp-for="Lyrics" class="form-label fw-bold">📝 Şarkı Sözleri</label>
+                    <textarea asp-for="Lyrics" class="form-control" rows="5" placeholder="Şarkı sözlerini buraya yaz..."></textarea>
+                    <span asp-validation-for="Lyrics" class="text-danger small"></span>
+                </div>
+
+                <div class="text-end">
+                    <button type="submit" class="btn btn-success btn-lg">🚀 Şarkıyı Yükle</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

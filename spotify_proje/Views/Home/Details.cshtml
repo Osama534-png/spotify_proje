@@ -1,0 +1,100 @@
+﻿@model Song
+@{
+    ViewData["Title"] = "Şarkı Bilgisi";
+}
+
+<h2 class="text-center text-primary mb-4">🎧 @Model.Title - @Model.Artist</h2>
+
+<div class="text-center mb-3">
+    <audio id="audio" controls style="width:300px;">
+        <source src="~/@Model.FilePath" type="audio/mpeg" />
+    </audio>
+</div>
+
+<div id="lyrics-box" class="border p-3 bg-light rounded shadow-sm">
+    🎤 <strong>Sözler:</strong>
+    <div id="current-line" class="mt-2 fs-5 fw-bold text-success"></div>
+</div>
+<div class="text-center mb-4">
+    <img src="~/@Model.CoverImagePath" class="img-thumbnail shadow-sm" style="height:180px;" alt="Cover image" />
+</div>
+
+
+@section Scripts {
+    <script>
+        // 🎧 Şarkıyı dinlemeye başla
+        const audio = document.getElementById("audio");
+        const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const track = audioCtx.createMediaElementSource(audio);
+        const analyser = audioCtx.createAnalyser();
+        track.connect(analyser);
+        analyser.connect(audioCtx.destination);
+
+        // 🔎 Ses verisi için ayar
+        analyser.fftSize = 256;
+        const bufferLength = analyser.frequencyBinCount;
+        const dataArray = new Uint8Array(bufferLength);
+
+        // 🎼 Lyrics metni (artık zaman kodu olmadan)
+        const rawLyrics = [
+            "This is the end",
+            "Hold your breath and count to ten",
+            "Feel the Earth move, and then",
+            "Hear my heart burst again"
+        ];
+        let currentLine = 0;
+
+        // 📚 Dictionary eşleştirme
+        const dictionary = {
+            "Skyfall": "James Bond filmi ve tema",
+            "apart": "ayrık / ayrı",
+            "burst": "patlamak / taşmak",
+            "Earth": "dünya / zemin"
+        };
+
+
+        // 🎯 Söz gösterme
+        let currentLine = 0;
+        let lastLineTime = 0;
+
+        function showNextLyric() {
+            const now = Date.now();
+            if (now - lastLineTime < 3000) return; // Bekleme süresi
+            lastLineTime = now;
+
+            if (currentLine < rawLyrics.length) {
+                const line = rawLyrics[currentLine];
+                const words = line.split(" ");
+                const html = words.map(w => {
+                    const clean = w.replace(/[^\w]/g, "");
+                    return dictionary[clean]
+                        ? `<span title="${dictionary[clean]}" style="color:#007bff;font-weight:bold;">${w}</span>`
+                        : w;
+                }).join(" ");
+                document.getElementById("current-line").innerHTML = html;
+                currentLine++;
+            }
+        }
+
+        // 🔊 Gerçek zamanlı ses analizi
+        function monitor() {
+            analyser.getByteFrequencyData(dataArray);
+            const avg = dataArray.reduce((a, b) => a + b) / bufferLength;
+
+            const THRESHOLD = 60; // Deneyerek ayarlanabilir
+            if (avg > THRESHOLD) {
+                showNextLyric();
+            }
+
+            requestAnimationFrame(monitor);
+        }
+
+        // 🚀 Ses başladığında tetikle
+        audio.onplay = () => {
+            audioCtx.resume().then(() => {
+                monitor();
+            });
+        };
+    </script>
+}
+}

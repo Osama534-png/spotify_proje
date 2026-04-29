@@ -1,0 +1,30 @@
+﻿@model List<User>
+@{
+    ViewData["Title"] = "Kayıtlı Kullanıcılar";
+}
+
+<div class="container py-4">
+    <h3 class="text-center mb-4">👥 Kayıtlı Kullanıcılar</h3>
+
+    <table class="table table-bordered table-striped shadow-sm">
+        <thead class="table-light">
+            <tr>
+                <th>#</th>
+                <th>Kullanıcı Adı</th>
+                <th>Gmail</th>
+                <th>Şifre Hash</th>
+            </tr>
+        </thead>
+        <tbody>
+            @for (int i = 0; i < Model.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@Model[i].UserName</td>  // ✔️ Doğru
+                    <td>@Model[i].Email</td>
+                    <td><code>@Model[i].PasswordHash</code></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

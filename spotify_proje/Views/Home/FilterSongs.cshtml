@@ -1,0 +1,57 @@
+﻿@model List<Song>
+
+<div class="input-group mb-3">
+    <span class="input-group-text">🔍</span>
+    <input type="text" id="songSearch" class="form-control" placeholder="Şarkı ara..." />
+</div>
+
+<div id="searchResults" class="row"></div>
+
+<!-- 💡 JavaScript -->
+@section Scripts {
+    <script>
+        const searchInput = document.getElementById("songSearch");
+        const resultContainer = document.getElementById("searchResults");
+
+        searchInput.addEventListener("input", async function () {
+            const query = this.value.trim();
+
+            if (query.length < 1) {
+                resultContainer.innerHTML = "";
+                return;
+            }
+
+            try {
+                const response = await fetch(`/Home/FilterSongs?query=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                resultContainer.innerHTML = "";
+
+                if (data.length === 0) {
+                    resultContainer.innerHTML = `<div class="col-12 text-muted">Hiç sonuç bulunamadı 😢</div>`;
+                    return;
+                }
+
+                data.forEach(song => {
+                    const card = document.createElement("div");
+                    card.classList.add("col-md-4", "mb-3");
+
+                    card.innerHTML = `
+                                <div class="card shadow-sm">
+                                    <div class="card-body">
+                                        <h5 class="card-title">${song.Title}</h5>
+                                        <p class="card-text"><strong>🎤 ${song.Artist}</strong></p>
+                                        <p>💿 ${song.Album}</p>
+                                    </div>
+                                </div>
+                            `;
+                    resultContainer.appendChild(card);
+                });
+            } catch (error) {
+                resultContainer.innerHTML = `<div class="col-12 text-danger">⚠️ Bir hata oluştu.</div>`;
+                console.error("Arama hatası:", error);
+            }
+        });
+    </script>
+}
+}

@@ -1,0 +1,36 @@
+﻿@using spotify_proje.Models.ViewModels
+
+@model List<PublicSongViewModel>
+
+<h2 class="text-center text-success">🔥 En Çok Beğenilen Şarkılar</h2>
+
+<div class="row mt-4">
+    @foreach (var song in Model)
+
+    {
+        <div class="col-md-4 mb-3">
+            <div class="card shadow-sm">
+                <img src="~/@song.CoverImagePath" class="card-img-top" alt="Kapak" />
+                <div class="card-body">
+                    <h5 class="card-title">@song.Title</h5>
+                    <p class="card-text">@song.Artist</p>
+                    <p>💿 Albüm: @song.Album</p>
+                    <p>⏱️ Süre: @song.Duration</p>
+                    <p>❤️ Beğeni: @song.LikeCount</p>
+
+                    <audio controls style="width:100%;">
+                        <source src="~/@song.FilePath" type="audio/mpeg" />
+                    </audio>
+
+                    @if (!string.IsNullOrEmpty(song.YoutubeLink))
+                    {
+                        <a href="@song.YoutubeLink" class="btn btn-sm btn-outline-dark mt-2" target="_blank">
+                            ▶️ YouTube'da Aç
+                        </a>
+                    }
+                </div>
+            </div>
+        </div>
+        
+    }
+</div>

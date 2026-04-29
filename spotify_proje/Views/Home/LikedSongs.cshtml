@@ -1,0 +1,41 @@
+﻿@model List<LikedSong>
+
+<h2>@ViewBag.AdminName's Liked Songs</h2>
+
+@if (TempData["Message"] != null)
+
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Title</th>
+            <th>Artist</th>
+            <th>Album</th>
+            <th>Liked At</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+
+        {
+            <tr>
+                <td>@item.Song?.Title</td>
+                <td>@item.Song?.Artist</td>
+                <td>@item.Song?.Album</td>
+                <td>@item.LikedAt.ToString("yyyy-MM-dd HH:mm")</td>
+                <td>
+                    <form asp-action="UnlikeSong" method="post" style="display:inline">
+                        <input type="hidden" name="SongId" value="@item.Song.Id" />
+                        <button type="submit" class="btn btn-sm btn-outline-danger">🗑️ Unlike</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

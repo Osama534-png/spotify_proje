@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/sbadmin/styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/spotify_proje.styles.css" asp-append-version="true" />
+</head>
+<body>
+    <div id="layoutSidenav">
+        <!-- Sidebar -->
+        <div id="layoutSidenav_nav">
+            @Html.Partial("_SidebarPartial")
+        </div>
+
+        <!-- İçerik + Navbar + Footer -->
+        <div id="layoutSidenav_content">
+            <!-- Navbar -->
+            <main class="px-4 pt-4">
+
+                <!-- ✅ TempData Mesajları -->
+               
+
+                @if (TempData["Welcome"] != null)
+                {
+                    <div class="alert alert-info alert-dismissible fade show text-center shadow-sm mb-3" role="alert">
+                        @TempData["Welcome"]
+                        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                    </div>
+                }
+
+                <!-- Sayfa İçeriği -->
+                @RenderBody()
+            </main>
+
+            <!-- Footer -->
+            <footer class="text-center small text-muted py-2">
+                © 2025 Osama Studio 🎶
+            </footer>
+        </div>
+    </div>
+
+    <!-- ✅ Form Kart Stili -->
+    <style>
+        .form-card {
+            background-color: rgba(255, 250, 200, 0.6);
+            backdrop-filter: blur(3px);
+            border-radius: 0.75rem;
+            box-shadow: 0 0 12px rgba(0, 0, 0, 0.05);
+            padding: 1.5rem;
+        }
+    </style>
+
+    <!-- Scripts -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/sbadmin/scripts.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+
+    <!-- Dark Mode Toggle -->
+    <script>
+        document.getElementById('themeToggle')?.addEventListener('click', function () {
+            document.body.classList.toggle('dark-mode');
+        });
+    </script>
+</body>
+</html>

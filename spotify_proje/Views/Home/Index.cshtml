@@ -1,0 +1,52 @@
+﻿@model LoginViewModel
+@{
+    ViewData["Title"] = "Giriş Sayfası";
+}
+
+<div class="container-fluid px-0 mt-0">
+    <!-- Sayfanın geri kalan içeriği -->
+
+
+    <div class="text-center text-white mb-5">
+        <h1 class="text-center" style="color:#FFD700;">🎶 Hoş Geldin</h1>
+        <p class="text-center" style="color:#FFD700;">Müziği keşfet, listele ve favorilerini bul!</p>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-6 bg-light bg-opacity-75 p-5 rounded shadow">
+
+                <h3 class="mb-4 text-center">🔐 Admin Girişi</h3>
+
+                @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                <form asp-action="Index" method="post">
+                    <div class="form-group mb-3">
+                        <label asp-for="Username" class="form-label">Kullanıcı Adı</label>
+                        <input asp-for="Username" class="form-control" />
+                        <span asp-validation-for="Username" class="text-danger"></span>
+                    </div>
+
+                    <div class="form-group mb-4">
+                        <label asp-for="Password" class="form-label">Şifre</label>
+                        <input asp-for="Password" class="form-control" type="password" />
+                        <span asp-validation-for="Password" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100">🎧 Giriş Yap</button>
+                </form>
+
+            </div>
+        </div>
+
+        <div class="text-center mt-4">
+            <a asp-action="PublicSongs" class="btn btn-outline-success">🎵 Sadece Dinle</a>
+        </div>
+    </div>
+</div>
+</div>
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

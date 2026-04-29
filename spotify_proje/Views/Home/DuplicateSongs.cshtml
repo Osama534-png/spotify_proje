@@ -1,0 +1,28 @@
+﻿@model List<Song>
+
+<h3>🗑️ Silinmesi Gereken Tekrarlar</h3>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>🎵 Title</th>
+            <th>🎤 Artist</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var song in Model)
+        {
+            <tr>
+                <td>@song.Title</td>
+                <td>@song.Artist</td>
+                <td>
+                    <form asp-action="DeleteSong" method="post">
+                        <input type="hidden" name="SongId" value="@song.Id" />
+                        <button type="submit" class="btn btn-danger btn-sm">🗑️ Sil</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
